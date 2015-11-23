@@ -27,7 +27,6 @@ Value: further information on the value accepted
 
 `adaptivescheduler.enabled`: true
 
-
 General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766) 
 
 **Note:** Use with the additional parameter: 
@@ -38,33 +37,22 @@ Value: true | false
 
 ##Scheduling algorithm
 
-
 `adaptivescheduler.initial_scheduler.location_aware`: false
-
 
 Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set to true, the used placement strategy is the one described in our article. Otherwise, the round robin strategy is used. 
 
-
 Value: true | false
-
-
-
 
 
 `adaptivescheduler.just_monitor`: false
 
-
 Inhibits the behaviour of each AdaptiveScheduler. If this setting is set to true, each distributed scheduler DOES NOT move its executors. 
-
 
 Value: true | false
 
 
-
 ***********************************************************************************
 **Note**
-
-
 The QoS-aware scheduling policy can be disable in favour of the ROUND strategy using the follow combination of parameters
 
 `adaptivescheduler.initial_scheduler.location_aware`: false
@@ -77,7 +65,6 @@ Instead, the correct usage of the QoS-aware scheduling policy, requires:
 `adaptivescheduler.just_monitor`: false
 
 ***********************************************************************************
- 
 
 
 3. dQoS_Aware Scheduler: basic parameters
