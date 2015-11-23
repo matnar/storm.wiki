@@ -7,7 +7,9 @@ Welcome to the uniroma2-storm wiki!
 
 Distributed Storm introduces new parameters, which can be used through the Storm configuration system thus expressed in `storm.yaml`. 
 
+
 Some of them are very generics, useful for example to enable or not the execution of the distributed scheduler. Instead, other are very specific and allow a deep customization of the behaviour of the newly introduce components. 
+
 
 It might be helpful to you, read our paper where we describe how we have extended Storm and why we have done it.
 - Distributed QoS-aware Scheduling in Storm: http://dl.acm.org/citation.cfm?doid=2675743.2776766
@@ -22,22 +24,32 @@ Value: further information on the value accepted
 ----------------------
 
 ## General setting
+
 `adaptivescheduler.enabled`: true
 
+
 General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766) 
+
 > Use with the additional parameter: 
 > `storm.scheduler`: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"
+
 Value: true | false
 
 
 ##Scheduling algorithm
+
 adaptivescheduler.initial_scheduler.location_aware: false
+
 Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set to true, the used placement strategy is the one described in our article. Otherwise, the round robin strategy is used. 
+
 Value: true | false
 
 
+
 adaptivescheduler.just_monitor: false
+
 Inhibits the behaviour of each AdaptiveScheduler. If this setting is set to true, each distributed scheduler DOES NOT move its executors. 
+
 Value: true | false
 
 
