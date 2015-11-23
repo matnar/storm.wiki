@@ -3,42 +3,24 @@ Welcome to the uniroma2-storm wiki!
 
 -------
 # Parameters
+(last update: 23 Novembre 2015)
 
-Distributed Storm introduces new parameters, which can be used through the Storm configuration system thus expressed in **`storm.yaml`**. They are need to enable the distributed scheduler and customize the behaviour of the newly introduce components. 
+Distributed Storm introduces new parameters, which can be used through the Storm configuration system thus expressed in `storm.yaml`. 
 
-All the configuration parameters presented in this section are 
-=======================================================
- New Storm Parameters (file: storm.yaml) 
-=======================================================
+Some of them are very generics, useful for example to enable or not the execution of the distributed scheduler. Instead, other are very specific and allow a deep customization of the behaviour of the newly introduce components. 
 
---------
- Version: 0.9.3 2015.08.28
- Related article: http://dl.acm.org/citation.cfm?doid=2675743.2776766
---------
+It might be helpful to you, read our paper where we describe how we have extended Storm and why we have done it.
+- Distributed QoS-aware Scheduling in Storm: http://dl.acm.org/citation.cfm?doid=2675743.2776766
 
-Storm manages its setting using the storm.yaml file. We added some new 
-options and parameters; all of them are easily identified, thanks
-to their prefix which is "adaptivescheduler".
-
-Here, we provide a list of all new added parametes.
-
-
-
-1. General setting
 ----------------------
-adaptivescheduler.enabled: true
 
-   General switch on/off setting. It enables the extended version of Storm, which uses 
-   the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766)
-   Value: true | false
-	
-   Use with the additional parameter: 
-   storm.scheduler: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"
+## General setting
+`adaptivescheduler.enabled` [**true**|false] General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766). Please, use it with the additional parameter `storm.scheduler: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"`
+
+
+----------------------
  
-
-
-2. Scheduling algorithm
-----------------------
+##Scheduling algorithm
 adaptivescheduler.initial_scheduler.location_aware: false
 
    Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set 
