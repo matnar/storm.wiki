@@ -30,8 +30,8 @@ Value: further information on the value accepted
 
 General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766) 
 
-> Use with the additional parameter: 
-> `storm.scheduler`: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"
+**Note:** Use with the additional parameter: 
+>`storm.scheduler`: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"
 
 Value: true | false
 
