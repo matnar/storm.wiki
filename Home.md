@@ -13,42 +13,44 @@ It might be helpful to you, read our paper where we describe how we have extende
 - Distributed QoS-aware Scheduling in Storm: http://dl.acm.org/citation.cfm?doid=2675743.2776766
 
 ----------------------
-
-## General setting
-`adaptivescheduler.enabled` [**true**|false] General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766). Please, use it with the additional parameter `storm.scheduler: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"`
-
+### How to read the following information
+We use the following notation: 
+`parameter name`: default_value
+Description of the setting. 
+Value: further information on the value accepted
 
 ----------------------
- 
+
+## General setting
+`adaptivescheduler.enabled`: true
+
+General switch on/off setting. It enables the extended version of Storm, which uses the AdaptiveScheduler described by our article (DOI: 10.1145/2675743.2776766) 
+> Use with the additional parameter: 
+> `storm.scheduler`: "it.uniroma2.adaptivescheduler.scheduler.BootstrapScheduler"
+Value: true | false
+
+
 ##Scheduling algorithm
 adaptivescheduler.initial_scheduler.location_aware: false
-
-   Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set 
-   to true, the used placement strategy is the one described in our article. Otherwise,
-   the round robin strategy is used. 
-   Value: true | false
+Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set to true, the used placement strategy is the one described in our article. Otherwise, the round robin strategy is used. 
+Value: true | false
 
 
 adaptivescheduler.just_monitor: false
+Inhibits the behaviour of each AdaptiveScheduler. If this setting is set to true, each distributed scheduler DOES NOT move its executors. 
+Value: true | false
 
-   Inhibits the behaviour of each AdaptiveScheduler. If this setting is set to true, 
-   each distributed scheduler DOES NOT move its executors. 
-   Value: true | false
 
-  ***********************************************************************************
-  * Note: to fully disable the distributed scheduler and use the ROUND ROBIN
-  *   strategy set: 
-  *
-  *   adaptivescheduler.initial_scheduler.location_aware: false
-  *   adaptivescheduler.just_monitor: true
-  *
-  ***********************************************************************************
-  * To properly use our distributed scheduler set: 
-  *
-  *   adaptivescheduler.initial_scheduler.location_aware: true
-  *   adaptivescheduler.just_monitor: false
-  *
-  ***********************************************************************************
+>  ***********************************************************************************
+> **Note**
+> The QoS-aware scheduling policy can be disable in favour of the ROUND strategy using the follow combination of parameters
+> `adaptivescheduler.initial_scheduler.location_aware`: false
+> `adaptivescheduler.just_monitor`: true
+> *********
+> Instead, the correct usage of the QoS-aware scheduling policy, requires:
+> `adaptivescheduler.initial_scheduler.location_aware`: true
+> `adaptivescheduler.just_monitor`: false
+>  ***********************************************************************************
  
 
 
@@ -177,4 +179,3 @@ adaptivescheduler.worker_monitor.stats.freq.sec: 5
     Time interval (expressed in seconds) between two consecutive execution of the
     WorkerMonitor.
     Value: integer
-
