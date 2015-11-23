@@ -68,15 +68,14 @@ Value: true | false
 The QoS-aware scheduling policy can be disable in favour of the ROUND strategy using the follow combination of parameters
 
 `adaptivescheduler.initial_scheduler.location_aware`: false
-
 `adaptivescheduler.just_monitor`: true
 
 
 Instead, the correct usage of the QoS-aware scheduling policy, requires:
 
 `adaptivescheduler.initial_scheduler.location_aware`: true
-
 `adaptivescheduler.just_monitor`: false
+
 ***********************************************************************************
  
 
