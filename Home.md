@@ -38,31 +38,46 @@ Value: true | false
 
 ##Scheduling algorithm
 
-adaptivescheduler.initial_scheduler.location_aware: false
+
+`adaptivescheduler.initial_scheduler.location_aware`: false
+
 
 Defines the scheduling algorithm used by the BootstrapScheduler. If this setting is set to true, the used placement strategy is the one described in our article. Otherwise, the round robin strategy is used. 
 
+
 Value: true | false
 
 
 
-adaptivescheduler.just_monitor: false
+
+
+`adaptivescheduler.just_monitor`: false
+
 
 Inhibits the behaviour of each AdaptiveScheduler. If this setting is set to true, each distributed scheduler DOES NOT move its executors. 
 
+
 Value: true | false
 
 
->  ***********************************************************************************
-> **Note**
-> The QoS-aware scheduling policy can be disable in favour of the ROUND strategy using the follow combination of parameters
-> `adaptivescheduler.initial_scheduler.location_aware`: false
-> `adaptivescheduler.just_monitor`: true
-> *********
-> Instead, the correct usage of the QoS-aware scheduling policy, requires:
-> `adaptivescheduler.initial_scheduler.location_aware`: true
-> `adaptivescheduler.just_monitor`: false
->  ***********************************************************************************
+
+***********************************************************************************
+**Note**
+
+
+The QoS-aware scheduling policy can be disable in favour of the ROUND strategy using the follow combination of parameters
+
+`adaptivescheduler.initial_scheduler.location_aware`: false
+
+`adaptivescheduler.just_monitor`: true
+
+
+Instead, the correct usage of the QoS-aware scheduling policy, requires:
+
+`adaptivescheduler.initial_scheduler.location_aware`: true
+
+`adaptivescheduler.just_monitor`: false
+***********************************************************************************
  
 
 
