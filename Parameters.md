@@ -1,7 +1,3 @@
-Welcome to the uniroma2-storm wiki!
-
-
--------
 # Parameters
 (last update: 23 Novembre 2015)
 
